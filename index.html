@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2f855a" />
+    <title>Bird Circle</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Bird Circle</h1>
+      <p>野鳥観察をかんたん記録</p>
+    </header>
+
+    <main class="app-main">
+      <section id="join-section" class="card hidden">
+        <h2>サークル参加</h2>
+        <p id="join-help"></p>
+        <label for="display-name">表示名</label>
+        <input id="display-name" maxlength="24" placeholder="例: やまもと" />
+        <button id="join-btn" class="primary">この名前で参加する</button>
+        <p class="muted">固定招待リンクをメンバー同士で共有して参加します。</p>
+      </section>
+
+      <section id="app-section" class="hidden">
+        <nav class="tabs">
+          <button data-tab="timeline" class="tab active">タイムライン</button>
+          <button data-tab="post" class="tab">投稿</button>
+          <button data-tab="summary" class="tab">観察一覧</button>
+        </nav>
+
+        <section id="timeline-tab" class="tab-panel active">
+          <div class="toolbar">
+            <p id="member-status"></p>
+          </div>
+          <div class="card settings-card">
+            <h3>同期とCSV</h3>
+            <label for="supabase-url">Supabase URL</label>
+            <input id="supabase-url" placeholder="https://xxxx.supabase.co" />
+            <label for="supabase-anon-key">Supabase Anon Key</label>
+            <input id="supabase-anon-key" placeholder="eyJ..." />
+            <div class="settings-actions">
+              <button id="connect-supabase-btn" type="button">同期を開始</button>
+              <button id="export-csv-btn" type="button">CSV出力</button>
+              <button id="import-csv-btn" type="button">CSV入力</button>
+            </div>
+            <p id="sync-status" class="muted">同期状態: 未接続</p>
+            <p class="security-note">
+              セキュリティ: CSV入力は1回500行まで、連続更新は5秒間隔で制限しています。
+            </p>
+            <input id="csv-file-input" type="file" accept=".csv,text/csv" class="hidden" />
+          </div>
+          <div id="timeline-list" class="stack"></div>
+        </section>
+
+        <section id="post-tab" class="tab-panel">
+          <form id="post-form" class="card">
+            <h2>新しい投稿</h2>
+            <label for="observation-input">観察入力（鳥名はカタカナ）</label>
+            <textarea
+              id="observation-input"
+              rows="3"
+              maxlength="400"
+              placeholder="例: スズメ３、キジバト5"
+              required
+            ></textarea>
+            <p class="muted">
+              区切りは「、」「,」、空白、改行に対応。数がない場合は1として扱います。
+            </p>
+
+            <div class="chip-row">
+              <span class="chip-label">解析結果:</span>
+              <span id="parsed-summary-chip" class="chip">未解析</span>
+            </div>
+
+            <label for="note">自由記述（任意）</label>
+            <textarea id="note" rows="2" maxlength="280" placeholder="補足メモ"></textarea>
+
+            <button id="submit-btn" type="submit" class="primary">投稿する</button>
+          </form>
+        </section>
+
+        <section id="summary-tab" class="tab-panel">
+          <div class="card">
+            <h2>観察一覧</h2>
+            <p class="muted">日毎の鳥種ごとの観察回数と総数です。</p>
+            <div class="summary-filters">
+              <label for="summary-date">日付</label>
+              <input id="summary-date" type="date" />
+            </div>
+            <div id="summary-list" class="stack"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+  </html>
